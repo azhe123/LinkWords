@@ -1,0 +1,10 @@
+debug/BackendManager.o
+debug/EditDistance.o
+debug/FavoriteManager.o
+debug/StudyRecorder.o
+debug/WordNetGraph.o
+debug/main.o
+debug/mainwindow.o
+debug/moc_BackendManager.o
+debug/moc_WordNetGraph.o
+debug/moc_mainwindow.o

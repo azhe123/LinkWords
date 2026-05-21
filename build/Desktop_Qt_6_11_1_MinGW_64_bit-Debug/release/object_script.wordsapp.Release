@@ -1,0 +1,10 @@
+release/BackendManager.o
+release/EditDistance.o
+release/FavoriteManager.o
+release/StudyRecorder.o
+release/WordNetGraph.o
+release/main.o
+release/mainwindow.o
+release/moc_BackendManager.o
+release/moc_WordNetGraph.o
+release/moc_mainwindow.o
