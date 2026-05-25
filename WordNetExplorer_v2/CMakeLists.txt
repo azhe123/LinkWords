@@ -17,9 +17,6 @@ set(SOURCES
     SearchBar.cpp
     MainWindow.cpp
     FavoritesPanel.cpp
-    StatisticsPanel.cpp
-    RecitePanel.cpp
-    PracticePanel.cpp
     SettingsPanel.cpp
 )
 
@@ -32,9 +29,6 @@ set(HEADERS
     GraphEdge.h
     SearchBar.h
     FavoritesPanel.h
-    StatisticsPanel.h
-    RecitePanel.h
-    PracticePanel.h
     SettingsPanel.h
     MainWindow.h
 )

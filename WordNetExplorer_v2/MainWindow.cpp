@@ -5,6 +5,7 @@
 #include <QLabel>
 #include <QFrame>
 #include <QStatusBar>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 {
@@ -64,9 +65,6 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 
     setupSearchPage();
     setupFavoritesPage();
-    setupStatisticsPage();
-    setupRecitePage();
-    setupPracticePage();
     setupSettingsPage();
 
     mainLayout->addWidget(m_stack, 1);
@@ -78,6 +76,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
     connect(m_graphView, &WordGraphView::wordClicked, this, &MainWindow::onWordClicked);
     connect(m_flashCard, &FlashCard::favoriteClicked, this, &MainWindow::onFavoriteClicked);
     connect(m_settingsPanel, &SettingsPanel::apiKeySet, this, &MainWindow::onApiKeySet);
+
+    // 收藏卡组的信号
+    connect(m_favoritesPanel, &FavoritesPanel::startStudy, this, &MainWindow::onStartStudy);
+    connect(m_favoritesPanel, &FavoritesPanel::startPractice, this, &MainWindow::onStartPractice);
+    connect(m_favoritesPanel, &FavoritesPanel::viewStats, this, &MainWindow::onViewStats);
 
     // 初始化模拟词库
     m_mockDict["happy"] = {
@@ -209,24 +212,6 @@ void MainWindow::setupFavoritesPage()
     m_stack->addWidget(m_favoritesPanel);
 }
 
-void MainWindow::setupStatisticsPage()
-{
-    m_statisticsPanel = new StatisticsPanel(this);
-    m_stack->addWidget(m_statisticsPanel);
-}
-
-void MainWindow::setupRecitePage()
-{
-    m_recitePanel = new RecitePanel(this);
-    m_stack->addWidget(m_recitePanel);
-}
-
-void MainWindow::setupPracticePage()
-{
-    m_practicePanel = new PracticePanel(this);
-    m_stack->addWidget(m_practicePanel);
-}
-
 void MainWindow::setupSettingsPage()
 {
     m_settingsPanel = new SettingsPanel(this);
@@ -242,19 +227,7 @@ void MainWindow::onSidebarPageChanged(SidebarPage page)
             break;
         case SidebarPage::Favorites:
             m_stack->setCurrentWidget(m_favoritesPanel);
-            statusBar()->showMessage("收藏夹 - 管理已收藏的单词");
-            break;
-        case SidebarPage::Statistics:
-            m_stack->setCurrentWidget(m_statisticsPanel);
-            statusBar()->showMessage("学习统计 - 查看背诵数据与图表");
-            break;
-        case SidebarPage::Recite:
-            m_stack->setCurrentWidget(m_recitePanel);
-            statusBar()->showMessage("背诵模式 - 开始单词记忆训练");
-            break;
-        case SidebarPage::Practice:
-            m_stack->setCurrentWidget(m_practicePanel);
-            statusBar()->showMessage("填空练习 - 选择卡组开始练习");
+            statusBar()->showMessage("收藏卡组 - 管理卡组并进行背诵/练习/统计");
             break;
         case SidebarPage::Settings:
             m_stack->setCurrentWidget(m_settingsPanel);
@@ -295,6 +268,24 @@ void MainWindow::onFavoriteClicked(bool isFav)
         }
         statusBar()->showMessage(QString("%1 %2").arg(m_currentWord).arg(isFav ? "已加入收藏夹" : "已从收藏夹移除"));
     }
+}
+
+void MainWindow::onStartStudy(const QString& deckName)
+{
+    statusBar()->showMessage(QString("开始背诵卡组: %1").arg(deckName));
+    QMessageBox::information(this, "背诵", QString("开始背诵卡组: %1\n\n（功能预留，等待后端实现）").arg(deckName));
+}
+
+void MainWindow::onStartPractice(const QString& deckName)
+{
+    statusBar()->showMessage(QString("开始填空练习: %1").arg(deckName));
+    QMessageBox::information(this, "练习", QString("开始填空练习: %1\n\n（功能预留，等待后端实现）").arg(deckName));
+}
+
+void MainWindow::onViewStats(const QString& deckName)
+{
+    statusBar()->showMessage(QString("查看学习统计: %1").arg(deckName));
+    QMessageBox::information(this, "统计", QString("查看卡组统计: %1\n\n（功能预留，等待后端实现）").arg(deckName));
 }
 
 void MainWindow::onApiKeySet(const QString& key)

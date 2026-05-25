@@ -8,10 +8,7 @@
 
 enum class SidebarPage {
     Search,      // 查询
-    Favorites,   // 收藏
-    Statistics,  // 统计
-    Recite,      // 背诵
-    Practice,    // 练习（新增）
+    Favorites,   // 收藏（内含背诵/练习/统计）
     Settings     // 设置
 };
 

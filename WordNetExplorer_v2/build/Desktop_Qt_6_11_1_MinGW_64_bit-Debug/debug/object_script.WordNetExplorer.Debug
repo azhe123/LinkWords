@@ -1,0 +1,17 @@
+debug/main.o
+debug/Sidebar.o
+debug/FlashCard.o
+debug/WordGraphView.o
+debug/GraphNode.o
+debug/GraphEdge.o
+debug/SearchBar.o
+debug/MainWindow.o
+debug/FavoritesPanel.o
+debug/SettingsPanel.o
+debug/moc_Sidebar.o
+debug/moc_FlashCard.o
+debug/moc_WordGraphView.o
+debug/moc_SearchBar.o
+debug/moc_FavoritesPanel.o
+debug/moc_SettingsPanel.o
+debug/moc_MainWindow.o

@@ -9,9 +9,6 @@
 #include "FlashCard.h"
 #include "WordGraphView.h"
 #include "FavoritesPanel.h"
-#include "StatisticsPanel.h"
-#include "RecitePanel.h"
-#include "PracticePanel.h"
 #include "SettingsPanel.h"
 #include "WordEntry.h"
 
@@ -27,14 +24,14 @@ private slots:
     void onSearch(const QString& word);
     void onWordClicked(const QString& word);
     void onFavoriteClicked(bool isFav);
+    void onStartStudy(const QString& deckName);
+    void onStartPractice(const QString& deckName);
+    void onViewStats(const QString& deckName);
     void onApiKeySet(const QString& key);
 
 private:
     void setupSearchPage();
     void setupFavoritesPage();
-    void setupStatisticsPage();
-    void setupRecitePage();
-    void setupPracticePage();
     void setupSettingsPage();
 
     WordEntry mockQuery(const QString& word);
@@ -51,11 +48,10 @@ private:
     QLabel* m_antLabel;
     QLabel* m_formLabel;
 
-    // 其他页面
+    // 收藏页面（内含背诵/练习/统计）
     FavoritesPanel* m_favoritesPanel;
-    StatisticsPanel* m_statisticsPanel;
-    RecitePanel* m_recitePanel;
-    PracticePanel* m_practicePanel;
+
+    // 设置页面
     SettingsPanel* m_settingsPanel;
 
     QMap<QString, WordEntry> m_mockDict;

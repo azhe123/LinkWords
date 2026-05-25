@@ -35,9 +35,6 @@ Sidebar::Sidebar(QWidget* parent) : QWidget(parent)
 
     createButton("Q", "查询", SidebarPage::Search);
     createButton("F", "收藏", SidebarPage::Favorites);
-    createButton("S", "统计", SidebarPage::Statistics);
-    createButton("R", "背诵", SidebarPage::Recite);
-    createButton("P", "练习", SidebarPage::Practice);  // 新增
 
     m_layout->addStretch();
 
