@@ -1,0 +1,17 @@
+release/main.o
+release/Sidebar.o
+release/FlashCard.o
+release/WordGraphView.o
+release/GraphNode.o
+release/GraphEdge.o
+release/SearchBar.o
+release/MainWindow.o
+release/FavoritesPanel.o
+release/SettingsPanel.o
+release/moc_Sidebar.o
+release/moc_FlashCard.o
+release/moc_WordGraphView.o
+release/moc_SearchBar.o
+release/moc_FavoritesPanel.o
+release/moc_SettingsPanel.o
+release/moc_MainWindow.o
